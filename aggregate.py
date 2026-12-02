@@ -47,3 +47,24 @@ print(monthly.head(12))
 print("The month with the highest revenue is December. The dollar amount is $200,429.03")
 
 print("exercise 3")
+
+df = pd.read_csv("data/clean_sales.csv")
+output_path = Path("charts/q3_order_distribution.png")
+output_path.parent.mkdir(parents=True, exist_ok=True)
+plt.figure(figsize=(10, 6))
+plt.hist(df["revenue"], bins=20, color='skyblue', edgecolor='black')
+plt.title("Distribution of Order Revenue", fontsize=14, fontweight="bold", pad=12)
+plt.xlabel("Revenue", fontsize=12, labelpad=10)
+plt.ylabel("Frequency", fontsize=12, labelpad=10)
+plt.grid(axis='y', alpha=0.75)
+plt.legend(["Revenue Distribution"], loc="upper right", fontsize=10)
+plt.savefig(output_path)
+plt.close()
+
+mean = df["revenue"].mean()
+median = df["revenue"].median()
+print(f"Mean revenue: ${mean:.2f}")
+print(f"Median revenue: ${median:.2f}")
+
+print("The distribuiton is right-skewed. The mean is higher than the median, indicating that there are some high-revenue orders that are pulling the average up.")
+
